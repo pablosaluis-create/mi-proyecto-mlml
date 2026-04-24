@@ -1,0 +1,819 @@
+/* === Estilos generales === */
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffb6c1;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* === Pantallas (ocultar/mostrar) === */
+.pantalla {
+    transition: opacity 0.5s ease;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.oculto {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.visible {
+    opacity: 1;
+    position: relative;
+}
+
+/* === Pantalla bienvenida (logo) === */
+.logo-btn {
+    background: white;
+    border: none;
+    border-radius: 30px;
+    padding: 40px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.logo-btn:hover {
+    transform: scale(1.25);
+}
+.logo-btn img {
+    width: 340px;
+}
+.info-box {
+    margin-top: 15px;
+    background: white;
+    padding: 5px 65px;
+    border-radius: 15px;
+    width: 240px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* === Pantalla lista (ventana pequeña) === */
+.lista-container {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 30px;
+    width: 320px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.2), 0 0 0 1000px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.4s ease;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.logo-lista {
+    width: 150px;
+    margin-bottom: 15px;
+}
+.lista-container h2 {
+    font-size: 1.5rem;
+    color: #ff69b4;
+    margin-bottom: 15px;
+}
+.tabla-usuarios {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.usuario-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff0f5;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid #ffe0ed;
+}
+.usuario-item:hover {
+    background: #ffe0ed;
+    transform: translateX(5px);
+    border-color: #ff69b4;
+}
+.avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #ff69b4;
+    flex-shrink: 0;
+}
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.usuario-nombre {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    flex-grow: 1;
+    text-align: left;
+}
+.usuario-item::after {
+    content: "▶";
+    color: #ff69b4;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+.usuario-item:hover::after {
+    opacity: 1;
+    transform: translateX(3px);
+}
+.btn-rosado {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn-rosado:hover {
+    background: #ff1493;
+    transform: scale(1.02);
+}
+.limite {
+    color: #2c8c2c;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* === Formulario de registro === */
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 650px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.form-layout {
+    display: flex;
+    gap: 20px;
+}
+.left-box {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+.left-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+.left-box input:focus {
+    border: 1px solid #ff69b4;
+}
+.right-box {
+    width: 50%;
+    background: #fff0f5;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.right-box img {
+    width: 160px;
+    height: 160px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid #ff69b4;
+}
+.right-box button {
+    background: #ff69b4;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.right-box button:hover {
+    background: #ff1493;
+}
+
+/* === Pantalla perfil (con PLAY) === */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    max-width: 1200px;
+    gap: 50px;
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 30px;
+}
+.left, .right {
+    flex: 1;
+    text-align: center;
+}
+.img-container {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 5px solid #ff69b4;
+}
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.name-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+.logo {
+    max-width: 300px;
+}
+.play-btn, .back-btn {
+    background: #ff69b4;
+    color: white;
+    font-size: 1.5rem;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+.play-btn:hover, .back-btn:hover {
+    background: #ff1493;
+    transform: scale(1.05);
+}
+.back-btn {
+    background: #888;
+}
+.back-btn:hover {
+    background: #555;
+}
+
+/* === Pantalla Play (carrusel) === */
+.play-container {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    width: 800px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.play-columns {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: stretch;
+}
+.play-col-left {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+}
+.play-col-right {
+    flex: 1.2;
+    background: #fff0f5;
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 6px solid #ff69b4;
+}
+.play-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+.play-footer .back-btn {
+    background: #888;
+    font-size: 1rem;
+    padding: 10px 25px;
+    border-radius: 40px;
+    transition: 0.2s;
+}
+.play-footer .back-btn:hover {
+    background: #555;
+    transform: scale(1.02);
+}
+.carrusel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.carrusel-flecha {
+    background: #ff69b4;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.carrusel-flecha:hover {
+    background: #ff1493;
+    transform: scale(1.05);
+}
+.carrusel-contenedor {
+    overflow: hidden;
+    width: 200px;
+    height: 200px;
+}
+.carrusel-slides {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+.opcion-card {
+    flex: 0 0 200px;
+    background: #fff0f5;
+    border-radius: 25px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    margin: 0 3px;
+    height: 200px;
+}
+.opcion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.opcion-card:active {
+    transform: scale(0.96);
+}
+.opcion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ff69b4;
+    display: block;
+}
+.descripcion-box {
+    width: 100%;
+    text-align: left;
+    font-size: 0.95rem;
+    color: #333;
+}
+#descripcionTexto {
+    margin: 0;
+    line-height: 1.4;
+}
+@media (max-width: 650px) {
+    .play-container {
+        flex-direction: column;
+        width: 95%;
+    }
+    .play-col-left, .play-col-right {
+        width: 100%;
+    }
+    .play-col-left .back-btn {
+        align-self: center;
+    }
+}
+
+/* === Modal para "En desarrollo" === */
+.modal-dev {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 0 1000px rgba(0,0,0,0.5);
+    z-index: 1000;
+    width: 280px;
+}
+.modal-dev p {
+    margin: 15px 0;
+}
+.modal-dev button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+.modal-dev button:hover {
+    background: #555;
+}
+
+/* ========== NUEVOS ESTILOS PARA EL MODAL DE SALUD ========== */
+.modal-salud {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+.modal-salud.abierto {
+    display: flex;
+}
+.modal-salud-content {
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.3s ease;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffb6c1;
+    margin-bottom: 15px;
+}
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+.close-modal-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #ff69b4;
+}
+
+/* Metas, consejo y totales */
+.metas-dia, .totales-consumidos {
+    background: #fff0f5;
+    padding: 10px 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+.metas-dia h3, .totales-consumidos h3 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    color: #ff69b4;
+}
+.metas-dia p, .totales-consumidos p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+.consejo-dia {
+    background: #ffe0e7;
+    padding: 8px 12px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #c71585;
+    border-left: 4px solid #ff69b4;
+}
+.barra-progreso {
+    background: #e0e0e0;
+    border-radius: 20px;
+    height: 10px;
+    margin: 5px 0 10px;
+    overflow: hidden;
+}
+.barra-llenado {
+    background: #ff69b4;
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* Secciones de comidas y bebidas */
+.seccion-comidas, .seccion-bebidas {
+    background: #f9f9f9;
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+.seccion-comidas h3, .seccion-bebidas h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+.lista-items {
+    max-height: 120px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+}
+.item-consumo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 6px 12px;
+    margin: 5px 0;
+    border-radius: 20px;
+    border-left: 4px solid #ff69b4;
+}
+.form-agregar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.form-agregar input {
+    flex: 1;
+    padding: 6px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+.form-agregar button {
+    background: #ff69b4;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.acciones-salud {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+.btn-secundario {
+    background: #aaa;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+.btn-secundario:hover {
+    background: #777;
+}
+
+/* ========== SECCIONES DENTRO DEL MODAL (REGISTRO Y RECOMENDACIONES) ========== */
+.seccion-registro {
+    display: block;
+}
+.seccion-recomendaciones {
+    display: none;
+}
+.seccion-recomendaciones.oculto {
+    display: none;
+}
+.seccion-recomendaciones:not(.oculto) {
+    display: block;
+}
+.btn-recomendacion {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+.acciones-recomendacion {
+    margin-top: 20px;
+    text-align: center;
+}
+.btn-guardar {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+.btn-guardar:hover {
+    background: #45a049;
+}
+
+/* ========== CARRUSEL DE RECOMENDACIONES ========== */
+.carrusel-recomendaciones {
+    position: relative;
+    min-height: 380px;
+    overflow: hidden;
+}
+.slide {
+    display: none;
+    width: 100%;
+    transition: opacity 0.3s ease;
+}
+.slide.active {
+    display: block;
+}
+.prev-slide, .next-slide {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ff69b4;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+.prev-slide {
+    left: 5px;
+}
+.next-slide {
+    right: 5px;
+}
+.mensaje-motivador {
+    background: #fff0f5;
+    padding: 10px;
+    border-radius: 20px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #c71585;
+}
+.btn-guardar {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+.btn-guardar:hover {
+    background: #45a049;
+}
+.btn-eliminar-historial {
+    background: #ff4444;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+}
+.btn-eliminar-historial:hover {
+    background: #cc0000;
+}
+/* ========== BOTÓN TUTORIAL ========== */
+.btn-tutorial {
+    background: #ffb6c1;
+    border: 1px solid #ff69b4;
+    border-radius: 40px;
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn-tutorial:hover {
+    background: #ff69b4;
+    color: white;
+    transform: scale(1.02);
+}
+
+/* ========== MODAL TUTORIAL ========== */
+.modal-tutorial {
+    display: none; /* oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+.modal-tutorial.abierto {
+    display: flex;
+}
+.modal-tutorial-content {
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.3s ease;
+}
+.modal-tutorial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffb6c1;
+    margin-bottom: 15px;
+}
+.modal-tutorial-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #ff69b4;
+}
+.close-tutorial-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #ff69b4;
+}
+.modal-tutorial-body {
+    text-align: center;
+}
+.audio-player {
+    margin: 15px 0;
+}
+.audio-player audio {
+    width: 100%;
+    border-radius: 30px;
+}
+/* Carrusel de imágenes del tutorial */
+.carrusel-tutorial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+.carrusel-tutorial-flecha {
+    background: #ff69b4;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.carrusel-tutorial-flecha:hover {
+    background: #ff1493;
+    transform: scale(1.05);
+}
+.carrusel-tutorial-contenedor {
+    overflow: hidden;
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.carrusel-tutorial-slides {
+    display: flex;
+    transition: transform 0.3s ease;
+}
+.carrusel-tutorial-slides img {
+    width: 300px;
+    height: auto;
+    flex-shrink: 0;
+    display: block;
+}
+.tutorial-indicador {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 15px;
+}
